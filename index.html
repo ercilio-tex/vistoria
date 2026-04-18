@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Manutenção Predial | Gestão Elegante</title>
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: -apple-system, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, BlinkMacSystemFont, Roboto, sans-serif;
+    background: #f5f0e8;  /* fundo bege suave */
+    padding: 32px 20px;
+    color: #3e3a35;
+  }
+
+  /* container centralizado estilo card premium */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #fffef9;
+    border-radius: 48px;
+    box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.02);
+    padding: 32px 30px 44px;
+    transition: all 0.2s ease;
+  }
+
+  h2 {
+    font-size: 28px;
+    font-weight: 590;
+    letter-spacing: -0.3px;
+    text-align: center;
+    margin-bottom: 6px;
+    color: #2c2823;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  h2::before {
+    content: "🏛️";
+    font-size: 28px;
+  }
+
+  .subhead {
+    text-align: center;
+    font-size: 14px;
+    color: #8d7f6d;
+    margin-bottom: 32px;
+    letter-spacing: -0.2px;
+    border-bottom: 1px solid #f0e9e0;
+    display: inline-block;
+    width: auto;
+    margin-left: auto;
+    margin-right: auto;
+    padding-bottom: 12px;
+  }
+
+  h3 {
+    font-size: 20px;
+    font-weight: 580;
+    margin: 32px 0 16px 0;
+    color: #3e3a35;
+    letter-spacing: -0.2px;
+    border-left: 4px solid #d9c5a7;
+    padding-left: 16px;
+  }
+
+  /* grupos de formulário */
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: #6b6258;
+    margin-bottom: 6px;
+    letter-spacing: -0.2px;
+  }
+
+  input, select, button, textarea {
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: 34px;        /* arredondamento tipo iPhone */
+    border: 1px solid #e9e2d7;
+    font-size: 16px;
+    background: #ffffff;
+    font-family: inherit;
+    transition: all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    outline: none;
+    color: #2c2823;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: #cbbfaa;
+    box-shadow: 0 0 0 3px rgba(203, 191, 170, 0.25);
+    background-color: #fffefb;
+  }
+
+  textarea {
+    border-radius: 28px;
+    resize: vertical;
+    font-size: 14px;
+    line-height: 1.5;
+    background: #fefcf8;
+  }
+
+  /* botão principal estilo iOS */
+  button {
+    background: #e7dfd3;
+    color: #4a443c;
+    font-weight: 590;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 1px 1px rgba(0,0,0,0.02);
+    transition: 0.2s ease;
+  }
+
+  button:hover {
+    background: #dfd4c4;
+    transform: scale(0.98);
+  }
+
+  .btn-primary {
+    background: #d6c8b2;
+    color: #2e2a24;
+    font-weight: 600;
+    margin-top: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  }
+
+  .btn-primary:hover {
+    background: #cfbea2;
+  }
+
+  .btn-torre {
+    background: #f2ede5;
+    color: #6b5e4e;
+    margin-top: 4px;
+    font-size: 15px;
+  }
+
+  /* botões de bloco (estilo segmentado igual iOS) */
+  .blocos {
+    display: flex;
+    gap: 12px;
+    margin: 8px 0 12px;
+  }
+
+  .blocos button {
+    flex: 1;
+    background: #f4efe8;
+    color: #6b5f50;
+    font-weight: 500;
+    padding: 12px 8px;
+    border-radius: 44px;
+    font-size: 15px;
+    transition: all 0.2s;
+    border: 1px solid #e6ddd2;
+  }
+
+  .blocos button.ativo {
+    background: #d9cbb8;
+    color: #2f2a24;
+    border-color: #cbb59a;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+
+  /* cards estilo elegante */
+  .card {
+    background: #ffffff;
+    border-radius: 32px;
+    padding: 20px 22px;
+    margin-top: 18px;
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.02), 0 1px 3px rgba(0, 0, 0, 0.03);
+    border: 1px solid #f0e9e0;
+    transition: all 0.2s;
+  }
+
+  .card:hover {
+    border-color: #e2d7ca;
+    box-shadow: 0 12px 22px -12px rgba(0, 0, 0, 0.05);
+  }
+
+  .card-line {
+    margin-bottom: 10px;
+    font-size: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .card b {
+    font-weight: 600;
+    color: #7f6e5b;
+    min-width: 70px;
+    display: inline-block;
+  }
+
+  .status-badge {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 40px;
+    font-size: 13px;
+    font-weight: 590;
+    text-transform: capitalize;
+    background: #f2ede5;
+    color: #5f5548;
+    margin-top: 5px;
+  }
+
+  .executar {
+    background: #fdf1df;
+    color: #aa7e4a;
+    border-left: 3px solid #e7c79e;
+  }
+  .executado {
+    background: #e6f0e6;
+    color: #4f7352;
+    border-left: 3px solid #b7cfaa;
+  }
+  .pendente {
+    background: #ffe8e5;
+    color: #bf7a6a;
+    border-left: 3px solid #e6bcaf;
+  }
+
+  /* ações nos cards */
+  .acoes-card {
+    display: flex;
+    gap: 14px;
+    margin-top: 18px;
+  }
+
+  .acoes-card button {
+    flex: 1;
+    padding: 10px 12px;
+    border-radius: 44px;
+    font-size: 14px;
+    font-weight: 500;
+    background: #f4efe8;
+    color: #5a4f42;
+  }
+
+  .acoes-card button:last-child {
+    background: #f9e2db;
+    color: #b55a48;
+  }
+
+  .acoes-card button:last-child:hover {
+    background: #f7d6cd;
+  }
+
+  /* linha de torre dupla */
+  .torre-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .torre-row input {
+    flex: 2;
+  }
+
+  .torre-row button {
+    flex: 1;
+    min-width: 130px;
+  }
+
+  /* busca */
+  .busca-icon {
+    margin-bottom: 8px;
+  }
+
+  /* relatório */
+  .relatorio-area {
+    margin-top: 10px;
+  }
+
+  .empty-message {
+    text-align: center;
+    padding: 44px 20px;
+    background: #fefcf8;
+    border-radius: 44px;
+    color: #bba88d;
+    font-weight: 450;
+    margin-top: 12px;
+    font-size: 16px;
+  }
+
+  hr {
+    margin: 22px 0 16px;
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, #ede5db, transparent);
+  }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    margin-top: 32px;
+    color: #c6bbab;
+  }
+
+  /* responsivo */
+  @media (max-width: 600px) {
+    body {
+      padding: 16px;
+    }
+    .container {
+      padding: 22px 18px;
+    }
+    .torre-row {
+      flex-direction: column;
+      gap: 8px;
+    }
+    .torre-row input, .torre-row button {
+      width: 100%;
+    }
+    .blocos {
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card-line {
+      flex-direction: column;
+      gap: 4px;
+    }
+    .acoes-card {
+      flex-direction: column;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>WAY ORQUIDÁRIO</h2>
+  <div class="subhead">Vistoria de Condomínio</div>
+
+  <!-- adicionar torre elegante -->
+  <div class="torre-row">
+    <input type="text" id="novaTorre" placeholder="Nova torre" autocomplete="off">
+    <button onclick="adicionarTorre()" class="btn-torre">+ Adicionar Torre</button>
+  </div>
+
+  <!-- formulário principal -->
+  <div class="form-group">
+    <label>🏢 Torre</label>
+    <select id="torre">
+      <option>Dália</option>
+      <option>Tulipa</option>
+      <option>Antúrio</option>
+      <option>Azaleia</option>
+      <option>Hortência</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>📍 Andar</label>
+    <input type="text" id="andar" placeholder="Ex: 0º ao 24⁰">
+  </div>
+
+  <label>📍 Local / Setor</label>
+  <div class="blocos">
+    <button onclick="selecionarBloco('1-4', this)">1 a 4</button>
+    <button onclick="selecionarBloco('Escadaria', this)">Escadaria</button>
+    <button onclick="selecionarBloco('5-8', this)">5 a 8</button>
+  </div>
+
+  <div class="form-group">
+    <label>🛠️ Serviço</label>
+    <input type="text" id="servico" placeholder="Ex: revisão hidráulica, pintura, elétrica">
+  </div>
+
+  <div class="form-group">
+    <label>📌 Status</label>
+    <select id="status">
+      <option value="executar">A executar</option>
+      <option value="executado">Executado</option>
+      <option value="pendente">Pendente</option>
+    </select>
+  </div>
+
+  <button class="btn-primary" onclick="salvar()">💾 Salvar Serviço</button>
+
+  <!-- Busca -->
+  <div style="margin-top: 28px;">
+    <label>🔍 Buscar serviço</label>
+    <input type="text" id="busca" placeholder="Digite o serviço..." onkeyup="listar()" class="busca-icon">
+  </div>
+
+  <h3>📋 Lista de Serviços</h3>
+  <div id="lista"></div>
+
+  <h3>📄 Relatório Gerencial</h3>
+  <div class="relatorio-area">
+    <textarea id="relatorio" rows="8" readonly placeholder="O relatório será gerado automaticamente..."></textarea>
+  </div>
+  <footer>PROGRAMADOR ERCILIO TEX• ZELADOR CONDOMINIAL</footer>
+</div>
+
+<script>
+// dados persistentes
+let dados = JSON.parse(localStorage.getItem("dados")) || [];
+let editIndex = null;
+let blocoSelecionado = "";
+
+// referências DOM
+const torreSelect = document.getElementById("torre");
+const andarInput = document.getElementById("andar");
+const servicoInput = document.getElementById("servico");
+const statusSelect = document.getElementById("status");
+const buscaInput = document.getElementById("busca");
+
+// selecionar bloco com estilo visual
+function selecionarBloco(valor, btn) {
+    blocoSelecionado = valor;
+    document.querySelectorAll(".blocos button").forEach(b => b.classList.remove("ativo"));
+    btn.classList.add("ativo");
+}
+
+// salvar ou editar serviço
+function salvar() {
+    // validação amigável
+    if (!andarInput.value.trim()) {
+        alert("Por favor, informe o andar.");
+        return;
+    }
+    if (!servicoInput.value.trim()) {
+        alert("Descreva o serviço a ser executado.");
+        return;
+    }
+    if (!blocoSelecionado) {
+        alert("Selecione um bloco/local (1 a 4, Escadaria ou 5 a 8).");
+        return;
+    }
+
+    let item = {
+        torre: torreSelect.value,
+        andar: andarInput.value.trim(),
+        bloco: blocoSelecionado,
+        servico: servicoInput.value.trim(),
+        status: statusSelect.value
+    };
+
+    if (editIndex === null) {
+        dados.push(item);
+    } else {
+        dados[editIndex] = item;
+        editIndex = null;
+    }
+
+    localStorage.setItem("dados", JSON.stringify(dados));
+    limparForm();
+    listar();
+    // reset visual do botão salvar
+    const btnSalvar = document.querySelector('.btn-primary');
+    if (btnSalvar) btnSalvar.innerHTML = "💾 Salvar Serviço";
+}
+
+// limpar campos após salvar (mantém torre e bloco? mas resetamos bloco visual e campos)
+function limparForm() {
+    andarInput.value = "";
+    servicoInput.value = "";
+    // não resetamos o bloco automaticamente para não atrapalhar nova inserção rápida, mas limpamos a seleção visual e variável
+    blocoSelecionado = "";
+    document.querySelectorAll(".blocos button").forEach(b => b.classList.remove("ativo"));
+    // status volta para "executar" como padrão amigável
+    statusSelect.value = "executar";
+    editIndex = null;
+}
+
+// listar com busca e cards elegantes
+function listar() {
+    const listaDiv = document.getElementById("lista");
+    const termoBusca = buscaInput.value.toLowerCase();
+    listaDiv.innerHTML = "";
+
+    let filtrados = dados.filter(d => 
+        d.servico.toLowerCase().includes(termoBusca)
+    );
+
+    if (filtrados.length === 0) {
+        listaDiv.innerHTML = `<div class="empty-message">✨ Nenhum serviço encontrado. Adicione uma nova ordem de manutenção.</div>`;
+        gerarRelatorio([]);
+        return;
+    }
+
+    filtrados.forEach((item, idx) => {
+        // encontrar índice original para edição/exclusão correta (usamos o array original para referência)
+        // mas precisamos do índice real no array "dados" para editar/excluir. Vamos encontrar o índice verdadeiro.
+        const originalIndex = dados.findIndex(d => 
+            d.torre === item.torre && 
+            d.andar === item.andar && 
+            d.bloco === item.bloco && 
+            d.servico === item.servico && 
+            d.status === item.status
+        );
+        // fallback: se houver duplicatas idênticas, usamos o primeiro encontrado (robusto)
+        let realIndex = originalIndex !== -1 ? originalIndex : idx;
+        
+        let statusTexto = item.status;
+        let statusClass = item.status;
+        if (item.status === "executar") statusTexto = "A executar";
+        if (item.status === "executado") statusTexto = "Executado ✓";
+        if (item.status === "pendente") statusTexto = "Pendente ⚠️";
+
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+            <div class="card-line"><b>🏢 Torre</b> <span>${escapeHtml(item.torre)}</span></div>
+            <div class="card-line"><b>📍 Andar</b> <span>${escapeHtml(item.andar)}</span></div>
+            <div class="card-line"><b>📌 Local</b> <span>${escapeHtml(item.bloco)}</span></div>
+            <div class="card-line"><b>🛠️ Serviço</b> <span style="font-weight:500;">${escapeHtml(item.servico)}</span></div>
+            <div class="card-line"><b>📋 Status</b> <span class="status-badge ${statusClass}">${statusTexto}</span></div>
+            <div class="acoes-card">
+                <button onclick="editarItem(${realIndex})">✎ Editar</button>
+                <button onclick="excluirItem(${realIndex})">🗑 Excluir</button>
+            </div>
+        `;
+        listaDiv.appendChild(card);
+    });
+
+    gerarRelatorio(filtrados);
+}
+
+// função para editar usando índice real
+function editarItem(index) {
+    const d = dados[index];
+    if (!d) return;
+    
+    torreSelect.value = d.torre;
+    andarInput.value = d.andar;
+    servicoInput.value = d.servico;
+    statusSelect.value = d.status;
+    blocoSelecionado = d.bloco;
+    
+    // atualiza botões visuais do bloco
+    document.querySelectorAll(".blocos button").forEach(btn => {
+        btn.classList.remove("ativo");
+        const btnText = btn.innerText.trim();
+        if (d.bloco === "1-4" && btnText.includes("1 a 4")) btn.classList.add("ativo");
+        else if (d.bloco === "Escadaria" && btnText.includes("Escadaria")) btn.classList.add("ativo");
+        else if (d.bloco === "5-8" && btnText.includes("5 a 8")) btn.classList.add("ativo");
+    });
+    
+    editIndex = index;
+    const btnSalvar = document.querySelector('.btn-primary');
+    if (btnSalvar) btnSalvar.innerHTML = "✏️ Atualizar Serviço";
+    
+    // rolagem suave até formulário
+    document.querySelector('.container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function excluirItem(index) {
+    const servicoNome = dados[index]?.servico || "este serviço";
+    if (confirm(`Deseja excluir o serviço "${servicoNome.substring(0, 60)}"?`)) {
+        dados.splice(index, 1);
+        localStorage.setItem("dados", JSON.stringify(dados));
+        if (editIndex !== null) {
+            if (editIndex === index || editIndex > index) {
+                editIndex = null;
+                const btn = document.querySelector('.btn-primary');
+                if (btn) btn.innerHTML = "💾 Salvar Serviço";
+                limparForm();
+            }
+        }
+        listar();
+    }
+}
+
+// compatibilidade com funções antigas (editar/excluir padrão) para não quebrar referências
+function editar(i) { editarItem(i); }
+function excluir(i) { excluirItem(i); }
+
+function adicionarTorre() {
+    let novaTorreNome = document.getElementById("novaTorre").value.trim();
+    if (novaTorreNome === "") {
+        alert("Digite o nome da nova torre.");
+        return;
+    }
+    let select = torreSelect;
+    let options = Array.from(select.options).map(opt => opt.text);
+    if (options.includes(novaTorreNome)) {
+        alert(`A torre "${novaTorreNome}" já existe.`);
+        document.getElementById("novaTorre").value = "";
+        return;
+    }
+    let option = document.createElement("option");
+    option.text = novaTorreNome;
+    option.value = novaTorreNome;
+    select.add(option);
+    select.value = novaTorreNome;
+    document.getElementById("novaTorre").value = "";
+}
+
+// geração de relatório elegante e completo
+function gerarRelatorio(listaFiltrada) {
+    let texto = "";
+    texto += "📊 RELATÓRIO DE MANUTENÇÃO PREDIAL\n";
+    texto += "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n";
+    
+    texto += "🔘 SERVIÇOS A EXECUTAR\n";
+    let executarList = listaFiltrada.filter(d => d.status === "executar");
+    if (executarList.length === 0) texto += "   Nenhum serviço a executar.\n";
+    else {
+        executarList.forEach(d => {
+            texto += `   • ${d.torre} | Andar: ${d.andar} | Local: ${d.bloco} | ${d.servico}\n`;
+        });
+    }
+    
+    texto += "\n✅ SERVIÇOS EXECUTADOS\n";
+    let executadoList = listaFiltrada.filter(d => d.status === "executado");
+    if (executadoList.length === 0) texto += "   Nenhum serviço executado.\n";
+    else {
+        executadoList.forEach(d => {
+            texto += `   • ${d.torre} | Andar: ${d.andar} | Local: ${d.bloco} | ${d.servico}\n`;
+        });
+    }
+    
+    texto += "\n⏳ SERVIÇOS PENDENTES\n";
+    let pendenteList = listaFiltrada.filter(d => d.status === "pendente");
+    if (pendenteList.length === 0) texto += "   Nenhum serviço pendente.\n";
+    else {
+        pendenteList.forEach(d => {
+            texto += `   • ${d.torre} | Andar: ${d.andar} | Local: ${d.bloco} | ${d.servico}\n`;
+        });
+    }
+    
+    texto += "\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n";
+    texto += `📌 Total de registros exibidos: ${listaFiltrada.length}\n`;
+    texto += `🕒 Gerado em: ${new Date().toLocaleString('pt-BR')}`;
+    
+    const relatorioArea = document.getElementById("relatorio");
+    if (relatorioArea) relatorioArea.value = texto;
+}
+
+function escapeHtml(str) {
+    if (!str) return "";
+    return str.replace(/[&<>]/g, function(m) {
+        if (m === '&') return '&amp;';
+        if (m === '<') return '&lt;';
+        if (m === '>') return '&gt;';
+        return m;
+    });
+}
+
+// inicializar, carregar torres personalizadas dos dados e sincronizar
+function inicializarTorresExistentes() {
+    const uniqueTorres = [...new Set(dados.map(item => item.torre))];
+    uniqueTorres.forEach(torre => {
+        let exists = Array.from(torreSelect.options).some(opt => opt.text === torre);
+        if (!exists && torre && torre.trim() !== "") {
+            let opt = document.createElement("option");
+            opt.text = torre;
+            opt.value = torre;
+            torreSelect.add(opt);
+        }
+    });
+}
+
+// garantir que ao carregar a página, blocoSelecionado comece vazio, mas sem erro
+window.addEventListener('DOMContentLoaded', () => {
+    inicializarTorresExistentes();
+    listar();
+    // se não houver bloco selecionado, manterá vazio até o usuário escolher
+    blocoSelecionado = "";
+    document.querySelectorAll(".blocos button").forEach(b => b.classList.remove("ativo"));
+    // ajustar texto do botão salvar
+    const btn = document.querySelector('.btn-primary');
+    if (btn) btn.innerHTML = "💾 Salvar Serviço";
+    editIndex = null;
+});
+
+// tornar funções globais acessíveis no HTML
+window.selecionarBloco = selecionarBloco;
+window.salvar = salvar;
+window.adicionarTorre = adicionarTorre;
+window.listar = listar;
+window.editarItem = editarItem;
+window.excluirItem = excluirItem;
+window.editar = editar;
+window.excluir = excluir;
+</script>
+</body>
+</html>
